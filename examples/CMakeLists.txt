@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.21)
+project(CTestProofFixture NONE)
+enable_testing()
+add_test(NAME config COMMAND "${CMAKE_COMMAND}" -P "${CMAKE_CURRENT_SOURCE_DIR}/check.cmake")
+if(FIX_WORKDIR)
+  set_tests_properties(config PROPERTIES WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
+endif()
